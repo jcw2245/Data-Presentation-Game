@@ -212,7 +212,7 @@
       line-height: 1.35;
     }
 
-    /* ---------------- Board ---------------- */
+
     .boardWrap{
       margin-top: 12px;
       display:grid;
@@ -757,7 +757,7 @@
 </div>
 
 <script>
-/* ===================== Data ===================== */
+
 const PIECES = [
   { id:"puzzle", emoji:"🧩", name:"Puzzle Piece", color:"var(--mint)" },
   { id:"hat", emoji:"🤠", name:"Cowboy Hat", color:"var(--peach)" },
@@ -918,8 +918,7 @@ const SCENARIOS = [
 ,
 ];
 
-/* ===== Candyland board layout for 7 squares =====
-   xPct is percent across; yPx is pixels from top of path. */
+
 const SQUARES = [
   { xPct: 12, yPx: 80  }, // 1
   { xPct: 72, yPx: 55  }, // 2
@@ -995,7 +994,7 @@ function pieceById(id){ return PIECES.find(p => p.id === id); }
 function updateStartButton(){
   const ready = !!state.selected.A && !!state.selected.B && state.selected.A !== state.selected.B;
   startBtn.disabled = !ready;
-  selectHint.textContent = ready ? "Ready! Start when your teams are ready." : "Both teams must pick different pieces.";
+  selectHint.textContent = ready ? "Ready!" : "Both teams must pick different pieces.";
 }
 
 function setScores(){
@@ -1165,7 +1164,7 @@ function renderBoard(){
   tokenAmini.textContent = pA.emoji;
   tokenBmini.textContent = pB.emoji;
 
-  // start positions
+
   setTokenPosition(tokenAEl, 6, 50);
   setTokenPosition(tokenBEl, 6, 110);
 }
@@ -1202,9 +1201,9 @@ async function moveTokensToRound(roundIdx){
   await sleep(80);
 }
 function shuffledOptions(options){
-  // Keep original array untouched
+
   const arr = options.map((o, i) => ({ ...o, _origIdx: i }));
-  // Fisher–Yates shuffle
+
   for (let i = arr.length - 1; i > 0; i--){
     const j = Math.floor(Math.random() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -1212,13 +1211,12 @@ function shuffledOptions(options){
   return arr;
 }
 
-/* ===================== Card UI ===================== */
-/* ✅ REPLACE your openCard(roundIdx) with this version */
+
 function openCard(roundIdx){
   const base = SCENARIOS[roundIdx];
   const scen = {
     ...base,
-    options: shuffledOptions(base.options) // ✅ mix order every round
+    options: shuffledOptions(base.options) 
   };
 
   const modeKey = scen.mode;
@@ -1229,7 +1227,7 @@ function openCard(roundIdx){
   thinkBadge.textContent = `${MODES[modeKey].icon} ${MODES[modeKey].label}`;
   setModeUI(modeKey);
 
-  // ✅ store the shuffled scenario for scoring
+ 
   state.currentScenario = scen;
 
   state.picks = { A: null, B: null };
@@ -1289,11 +1287,11 @@ function renderTiles(teamKey, scen, container){
   });
 }
 
-/* ✅ UPDATE your revealIfReady() to use state.currentScenario */
+
 function revealIfReady(){
   if (!state.locked.A || !state.locked.B || state.revealed) return;
 
-  const scen = state.currentScenario;     // ✅ shuffled options live here
+  const scen = state.currentScenario;     
   const modeKey = scen.mode;
 
   const ptsA = pointsFor(scen.options[state.picks.A], modeKey);
@@ -1310,7 +1308,6 @@ function revealIfReady(){
 
 
 
-/* ===================== Game Loop ===================== */
 async function beginRound(roundIdx){
   state.roundIdx = roundIdx;
   setRoundPill();
