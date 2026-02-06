@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Host · Think Like A…</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🧠</div>
+      <div>
+        <h1>Host View</h1>
+        <div class="sub">Start a room → players join → run rounds → reveal results.</div>
+      </div>
+    </div>
+
+    <div class="pillrow">
+      <div class="pill"><small>ROOM</small> <span id="roomCode">—</span></div>
+      <div class="pill score a"><small>TEAM A</small> <span id="scoreA">0</span></div>
+      <div class="pill score b"><small>TEAM B</small> <span id="scoreB">0</span></div>
+      <div class="pill"><small>ROUND</small> <span id="roundPill">0/5</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="row">
+        <div>
+          <h2>Room</h2>
+          <p class="muted">Players will join using this code on their phones.</p>
+        </div>
+
+        <div class="row right">
+          <button class="btn" id="newRoomBtn">Create New Room</button>
+          <button class="btn ghost" id="endRoomBtn">End Room</button>
+        </div>
+      </div>
+
+      <div class="roomBox">
+        <div class="codeLine">
+          <div class="codeBig" id="codeBig">—</div>
+          <button class="btn small" id="copyBtn">Copy</button>
+        </div>
+        <div class="muted tiny">
+          Players link: <span id="playerLink">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <section class="boardCard">
+        <div class="boardHeader">
+          <div class="modeBadge" id="modeBadge">—</div>
+          <div class="muted" id="modeDesc">—</div>
+        </div>
+        <div class="board">
+          <div class="path" id="path"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Live votes</h2>
+        <p class="muted">Counts update as players submit.</p>
+
+        <div class="voteGrid">
+          <div class="voteBox">
+            <div class="voteTitle">Team A</div>
+            <div id="voteA" class="voteCounts">—</div>
+          </div>
+          <div class="voteBox">
+            <div class="voteTitle">Team B</div>
+            <div id="voteB" class="voteCounts">—</div>
+          </div>
+        </div>
+
+        <div class="hostControls">
+          <button class="btn big" id="revealBtn" disabled>Reveal</button>
+          <button class="btn big player" id="nextBtn" disabled>Next Round</button>
+        </div>
+
+        <div class="feedback" id="feedback">Create a room to begin.</div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+  window.__ROLE__ = "player";
+</script>
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
